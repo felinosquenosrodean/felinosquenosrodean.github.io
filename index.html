@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Felinos que nos rodean</title>
+<meta name="claude:search" content="Página en español que compara once felinos salvajes: leopardo, jaguar, leopardo de las nieves, puma, guepardo, pantera nebulosa, lince ibérico, caracal, serval, ocelote y güiña. Trae un comparador de cuatro a la vez, rankings y una ficha ilustrada de cada uno donde se puede poner una foto. Fondo amarillo leopardo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe9a8,#33283f);--ink:light-dark(#4a3350,#fdf1e3);--card:light-dark(#fffaf0,#40334e);--a:light-dark(#7fd1c7,#8fded4);--b:light-dark(#ffa99b,#ffb5a8);--c:light-dark(#c3aaf0,#cdb8f5);--d:light-dark(#f7c65c,#ffdb8a);--link:light-dark(#17686a,#9be6dc);--pow:light-dark(#b03a5b,#ffb9c9);--lila:light-dark(#e6daf9,#4d3d66);--line:light-dark(#f3dfb8,#5d4c6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(28px,5vw,56px) max(16px,calc((100vw - 1160px)/2))}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5vw,38px)}h3{font-size:25px}p{max-width:66ch;margin:8px 0 0}
+button,select,.btn{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;border-radius:18px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}a{color:var(--link)}svg{display:block;width:100%}.foto{display:block;width:100%;aspect-ratio:1;object-fit:cover}.cred{font-size:14px}.pic+.cred{margin-top:16px;padding-right:30%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+#faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+#faces a{color:var(--ink);text-decoration:none;text-align:center;font-weight:700;font-size:14px;line-height:1.2}
+#faces svg,#faces img{border-radius:28px;margin-bottom:6px;border:5px solid var(--a)}#faces a:nth-child(4n+2)>*{border-color:var(--b)}#faces a:nth-child(4n+3)>*{border-color:var(--c)}#faces a:nth-child(4n)>*{border-color:var(--d)}
+@media(max-width:600px){#faces{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header><h1>Felinos que nos rodean</h1><p>Once felinos comparados en tamaño, velocidad, salto, mordida y mucho más. Toca uno para ver su ficha.</p><nav id="faces" aria-label="Felinos"></nav></header>
+
+<style>
+#comparar{background:var(--card)}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+.pick svg,.pick img{border-radius:20px;max-height:230px}.pick select{width:100%;margin-top:10px;font-size:16px}
+#ca{border-color:var(--a)}#cb{border-color:var(--b)}#cc{border-color:var(--c)}#cd{border-color:var(--d)}.pick select{border-width:4px;padding:8px 6px}
+.m{display:grid;grid-template-columns:170px 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.m b{font-weight:700}.bar{display:grid;grid-template-columns:132px 1fr 84px;line-height:1.2;padding:2px 0;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;border-radius:8px;min-width:4px}.bar.w{font-weight:700}
+@media(max-width:600px){.m{grid-template-columns:1fr}.pick{grid-template-columns:1fr 1fr}.bar{grid-template-columns:104px 1fr 76px;font-size:14px}}
+.note{font-size:14px}
+</style>
+<section id="comparar"><h2>Elige cuatro y compáralos</h2>
+<div class="pick"><div><div id="fa"></div><select id="ca" aria-label="Primer felino"></select></div><div><div id="fb"></div><select id="cb" aria-label="Segundo felino"></select></div><div><div id="fc"></div><select id="cc" aria-label="Tercer felino"></select></div><div><div id="fd"></div><select id="cd" aria-label="Cuarto felino"></select></div></div>
+<div id="cmp" aria-live="polite"></div>
+<p class="note">Peso y medidas: el máximo habitual de un adulto. El asterisco (*) marca cifras muy repetidas pero no medidas con precisión. N/A: no encontramos un dato confiable.</p></section>
+
+<style>
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.r{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;padding:5px 0;font-weight:700}
+.r i{display:block;height:24px;border-radius:12px;background:var(--c)}.r:nth-child(4n+2) i{background:var(--a)}.r:nth-child(4n+3) i{background:var(--d)}.r:first-child i{background:var(--b)}
+@media(max-width:600px){.r{grid-template-columns:104px 1fr 78px;gap:8px;font-size:14px;line-height:1.2}}
+</style>
+<section id="rankings"><h2>Los campeones</h2><div id="tabs"></div><div id="rank" aria-live="polite"></div><p id="na" class="note"></p></section>
+
+<style>
+#fichas{background:var(--card)}
+.c{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:16px 32px;padding:28px 0;border-top:2px solid var(--line);scroll-margin-top:8px}
+.pic{position:relative}.st{position:absolute;right:-8px;bottom:-14px;width:32%;transform:rotate(6deg)}.pic .st svg{border-radius:50%;border:5px solid var(--card)}.pic:has(>svg) .st{display:none}.pic svg,.pic img{border-radius:28px;width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px;align-items:center}.act .btn{display:inline-flex;align-items:center;position:relative}
+.act input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}.act .btn:focus-within{outline:3px solid var(--link)}
+.c em{font-size:15px}.pow{font:600 20px/1.25 "Baloo 2",system-ui,sans-serif;color:var(--pow);margin:8px 0 14px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px 18px;margin:0}dt{font-size:14px;opacity:.8}dd{margin:0;font-weight:700;line-height:1.3}
+dl .w{grid-column:1/-1}dl .w dd{font-weight:400}
+@media(max-width:700px){.c{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
+</style>
+<section id="fichas"><h2>Una ficha para cada uno</h2><p>Con “Poner foto” pueden cambiar la foto por una suya, que queda guardada solo en este dispositivo.</p><p id="msg" role="status"></p><div id="cards"></div></section>
+
+<style>#negra{background:var(--lila)}#negra>div{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}#negra svg,#negra img{border-radius:28px}@media(max-width:600px){#negra>div{grid-template-columns:1fr}}</style>
+<section id="negra"><div><div id="pn"></div><div><h2>¿Y la pantera negra?</h2><p>No es una especie aparte. Es un leopardo o un jaguar que nació con el pelaje negro, algo que se llama melanismo. Con buena luz todavía se le ven las manchas.</p><p>Por eso no tiene ficha propia: sus datos son los del leopardo, si vive en África o Asia, o los del jaguar, si vive en América.</p></div></div></section>
+
+<footer><h2>De dónde salen los datos</h2><p class="note">Medidas, vida, crías y población: artículos de Wikipedia en inglés de cada especie. Velocidades: <a href="https://www.discoverwildlife.com/mammals/10-fastest-wild-cats">Discover Wildlife</a>, que advierte que solo la del guepardo está bien medida. Mordida: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1564077/">Wroe y colegas, 2005</a>; compara la fuerza según el tamaño del animal, donde 100 es el promedio. Salto del leopardo de las nieves: <a href="https://a-z-animals.com/articles/how-fast-are-snow-leopards-see-their-top-speeds-compared-to-other-fast-cats/">A-Z Animals</a>. Güiña: <a href="https://es.mongabay.com/short-article/2025/10/guina-felino-menos-amenazado-pero-sigue-riesgo/">Mongabay, 2025</a>.</p><p class="note">Fotos: Wikimedia Commons, achicadas y recortadas. El autor y la licencia de cada una están al pie de su ficha.</p><p class="note">Los puntajes de trepar y nadar (1 a 5) son una apreciación aproximada, no una medición. La voz, la vida social, la técnica de caza y las crías del lince son conocimiento general, sin revisar una por una en una fuente.</p></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+// k kilos, l largo cuerpo, t cola, h alzada (cm), v km/h, j salto m, b mordida, y años, c trepar, s nadar. est: cifras sin medición precisa
+const C=[
+{id:'leopardo',n:'Leopardo',q:'Panthera pardus',k:72,l:183,t:102,h:70,v:58,j:3,b:94,y:17,c:5,s:3,est:'',kg:'20 a 72 kg',yr:'12 a 17 años',cub:'2 a 4',pop:'N/A',st:'Vulnerable',ac:'N/A',soc:'Solitario',day:'Noche',voz:'Ruge',hunt:'Emboscada: se acerca escondido y salta',eat:'Impalas y otros antílopes, monos, animales medianos',loc:'África y Asia',coat:'Dorado, con rosetas negras sin punto al centro',p:'Sube sus presas a los árboles para que no se las roben.',a:['#e8a94a','#3a2412','ring','#7fa65a']},
+{id:'jaguar',n:'Jaguar',q:'Panthera onca',k:96,l:185,t:75,h:81,v:80,j:null,b:137,y:11,c:4,s:5,est:'v',kg:'56 a 96 kg',yr:'Hasta 11 años; 22 en cautiverio',cub:'1 a 2',pop:'N/A',st:'Casi amenazado',ac:'N/A',soc:'Solitario',day:'Noche y crepúsculo; de día en el Pantanal',voz:'Ruge',hunt:'Emboscada, con mordida al cráneo',eat:'Capibaras, osos hormigueros, pecaríes, caimanes, peces',loc:'América, de México al norte de Argentina',coat:'Dorado, con rosetas grandes que tienen puntos adentro',p:'Muerde tan fuerte que puede romper un caparazón de tortuga.',a:['#dd9433','#2c1a0c','dot','#2f7d5b']},
+{id:'nieves',n:'Leopardo de las nieves',q:'Panthera uncia',k:55,l:150,t:105,h:56,v:64,j:5.5,b:null,y:18,c:5,s:2,est:'vj',kg:'35 a 55 kg',yr:'15 a 18 años',cub:'2 a 3',pop:'Menos de 10.000 adultos',st:'Vulnerable',ac:'N/A',soc:'Solitario',day:'Amanecer y atardecer',voz:'No ruge; resopla',hunt:'Acecho desde arriba y salto entre rocas',eat:'Cabras y ovejas salvajes, marmotas',loc:'Montañas de Asia Central y del Sur',coat:'Gris claro, con rosetas oscuras difusas',p:'Usa su enorme cola para equilibrarse y como bufanda.',a:['#d9d8d2','#55524f','ring','#7fb2cf']},
+{id:'puma',n:'Puma',q:'Puma concolor',k:72,l:145,t:95,h:90,v:80,j:5.5,b:108,y:13,c:4,s:3,est:'v',kg:'34 a 72 kg',yr:'8 a 13 años',cub:'1 a 6, normalmente 2',pop:'N/A',st:'Preocupación menor',ac:'N/A',soc:'Solitario',day:'Día o noche; más de noche cerca de la gente',voz:'Ronronea',hunt:'Emboscada y salto',eat:'Ciervos, guanacos, conejos, roedores',loc:'América, de Canadá al sur de Chile',coat:'Café liso, sin manchas (las crías sí tienen)',p:'Salta más de cinco metros hacia arriba.',a:['#c98e5c','#6b4326','none','#d8693f']},
+{id:'guepardo',n:'Guepardo (cheetah)',q:'Acinonyx jubatus',k:65,l:150,t:80,h:94,v:104,j:null,b:119,y:15,c:2,s:2,est:'',kg:'21 a 65 kg',yr:'10 a 15 años',cub:'3 a 4',pop:'Unos 6.500 adultos',st:'Vulnerable',ac:'De 0 a 97 km/h en menos de 3 segundos',soc:'Hembras solas; machos a menudo en grupos',day:'Día',voz:'Ronronea',hunt:'Persecución corta a toda velocidad',eat:'Gacelas, impalas, liebres',loc:'África y una zona de Irán',coat:'Amarillo, con puntos negros sólidos y “lágrimas” negras',p:'Es el animal terrestre más rápido del mundo.',a:['#edbd68','#2a1a0e','spot','#e3d27a']},
+{id:'nebulosa',n:'Pantera nebulosa',q:'Neofelis nebulosa',k:23,l:108,t:91,h:55,v:null,j:1.2,b:137,y:11,c:5,s:3,est:'j',kg:'11,5 a 23 kg',yr:'Unos 11 años en cautiverio',cub:'1 a 5, normalmente 3',pop:'Menos de 10.000 adultos',st:'Vulnerable',ac:'N/A',soc:'Solitaria',day:'Noche',voz:'No ruge; resopla',hunt:'Emboscada, en árboles y en el suelo',eat:'Monos, ciervos pequeños, puercoespines, aves',loc:'Del Himalaya al sudeste de Asia y sur de China',coat:'Café grisáceo, con manchas grandes como nubes',p:'Sus colmillos de 4 cm son larguísimos para su tamaño.',a:['#c9a67a','#4a3625','cloud','#3f7f6d']},
+{id:'lince',n:'Lince ibérico',q:'Lynx pardinus',k:15.9,l:82,t:16,h:null,v:null,j:null,b:null,y:13,c:4,s:2,est:'',kg:'7 a 16 kg',yr:'Hasta 13 años',cub:'2 a 3',pop:'2.401 en 2024',st:'Vulnerable',ac:'N/A',soc:'Solitario',day:'Noche y crepúsculo',voz:'Ronronea',hunt:'Acecho y salto',eat:'Sobre todo conejos, también perdices',loc:'España y Portugal',coat:'Leonado con motas negras, barba y pinceles en las orejas',p:'Estuvo casi extinto y se está recuperando.',a:['#c8915a','#3a2415','spot','#a9b665','tuft']},
+{id:'caracal',n:'Caracal',q:'Caracal caracal',k:19,l:108,t:34,h:50,v:80,j:3,b:null,y:16,c:4,s:2,est:'v',kg:'7 a 19 kg',yr:'Unos 16 años en cautiverio',cub:'1 a 6',pop:'N/A',st:'Preocupación menor',ac:'N/A',soc:'Solitario',day:'Noche',voz:'Ronronea',hunt:'Acecho y salto vertical',eat:'Roedores, liebres, aves, reptiles',loc:'África, Medio Oriente, Asia Central e India',coat:'Rojizo liso, con orejas negras de largos pinceles',p:'Atrapa aves en pleno vuelo.',a:['#cf8145','#2a1a10','none','#ecc68c','tuft']},
+{id:'serval',n:'Serval',q:'Leptailurus serval',k:18,l:100,t:30,h:62,v:80,j:3,b:null,y:10,c:3,s:3,est:'vj',kg:'8 a 18 kg',yr:'Unos 10 años; 20 en cautiverio',cub:'1 a 4',pop:'N/A',st:'Preocupación menor',ac:'N/A',soc:'Solitario',day:'Crepúsculo, y también de día o de noche',voz:'Ronronea',hunt:'Escucha a su presa y cae sobre ella de un salto',eat:'Roedores, aves, ranas, insectos',loc:'África, al sur del Sahara',coat:'Dorado, con puntos y rayas negras',p:'Oye a un ratón moverse bajo el pasto.',a:['#e6b159','#24170c','spot','#b7c06a','big']},
+{id:'ocelote',n:'Ocelote',q:'Leopardus pardalis',k:15.5,l:100,t:45,h:50,v:null,j:null,b:null,y:20,c:4,s:4,est:'',kg:'7 a 15,5 kg',yr:'Hasta 20 años en cautiverio',cub:'1 a 3',pop:'Más de 40.000 adultos (2013)',st:'Preocupación menor',ac:'N/A',soc:'Solitario',day:'Noche y crepúsculo',voz:'Ronronea',hunt:'Sigue rastros y espera quieto',eat:'Roedores, conejos, armadillos, peces, reptiles',loc:'América, del sur de EE. UU. al norte de Argentina',coat:'Crema dorado, con manchas alargadas en cadena',p:'Es un gran nadador y pesca su comida.',a:['#deb06c','#33200f','cloud','#4a9a77']},
+{id:'guina',n:'Güiña',q:'Leopardus guigna',k:2.5,l:51,t:25,h:25,v:null,j:null,b:null,y:11,c:5,s:2,est:'',kg:'2 a 2,5 kg',yr:'Unos 11 años',cub:'1 a 3',pop:'Más de 10.000 adultos',st:'Preocupación menor (desde 2025)',ac:'N/A',soc:'Solitaria',day:'Día y noche',voz:'N/A',hunt:'Acecho en el suelo y en los árboles',eat:'Roedores, aves, lagartijas',loc:'Centro y sur de Chile, y una franja de Argentina',coat:'Café grisáceo a rojizo, con puntitos negros',p:'Es el felino silvestre más pequeño de América.',a:['#b08a5e','#2b1c10','tiny','#4d8757']}];
+const M=[['k','Peso','kg'],['l','Largo del cuerpo','cm'],['t','Largo de la cola','cm'],['h','Altura al hombro','cm'],['v','Velocidad','km/h'],['j','Salto hacia arriba','m'],['b','Mordida para su tamaño',''],['y','Años que vive','años'],['c','Trepar','de 5'],['s','Nadar','de 5']];
+const val=(c,m)=>c[m[0]]==null?'N/A':String(c[m[0]]).replace('.',',')+(m[2]?' '+m[2]:'')+(c.est.includes(m[0])?'*':'');
+const max=m=>Math.max(...C.map(c=>c[m[0]]||0));
+
+// Retrato dibujado de cada felino
+let uid=0;
+function face(c,dark){
+ let [f,k,p,bg,ear]=c.a,u='f'+uid++,s=c.id.length*7+c.k;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ if(dark){f='#2a2320';k='#120d0b';bg='#5d3d24'}
+ const mk=(x,y,r)=>{const a=R()*360|0,t=`transform="translate(${x} ${y}) rotate(${a})"`;
+  if(p=='ring'||p=='dot')return `<g ${t}><circle r="${r}" fill="${k}" opacity=".22"/><circle r="${r}" fill="none" stroke="${k}" stroke-width="${r*.5}" stroke-dasharray="${r*1.5} ${r*.6}"/>${p=='dot'?`<circle r="${r*.25}" fill="${k}"/>`:''}</g>`;
+  if(p=='cloud')return `<path ${t} d="M${-r*1.5} 0Q${-r} ${-r*1.2} 0 ${-r*.9}T${r*1.5} 0Q${r} ${r} 0 ${r*.8}T${-r*1.5} 0Z" fill="${k}" fill-opacity=".3" stroke="${k}" stroke-width="${r*.3}"/>`;
+  return `<ellipse ${t} rx="${r*(p=='tiny'?.38:.6)}" ry="${r*(p=='tiny'?.32:.45)}" fill="${k}"/>`};
+ let body='',head='';
+ if(p!='none'){const g=p=='tiny'?13:p=='spot'?17:25;
+  for(let y=128;y<215;y+=g)for(let x=5;x<200;x+=g)body+=mk(x+R()*8-4,y+R()*8-4,g*.36);
+  for(const [x,y,r] of [[82,52,4],[100,46,4],[118,52,4],[90,63,4],[110,63,4],[72,64,4],[128,64,4],[57,82,5],[143,82,5],[52,97,5],[148,97,5],[58,112,5],[142,112,5]])head+=p=='cloud'||p=='ring'||p=='dot'||p=='spot'||p=='tiny'?`<ellipse cx="${x}" cy="${y}" rx="${r*.8}" ry="${r*.55}" fill="${k}" transform="rotate(${x<100?-50:50} ${x} ${y})"/>`:''}
+ const E=x=>{const d=x<100?1:-1,X=v=>100-d*v;
+  if(ear=='tuft')return `<path d="M${X(58)} 74L${X(56)} 14L${X(22)} 48Z" fill="${c.id=='caracal'?k:f}"/><path d="M${X(50)} 60L${X(51)} 27L${X(32)} 48Z" fill="#f3dcc0"/><path d="M${X(57)} 18Q${X(60)} 5 ${X(66)} -2L${X(51)} 17Z" fill="${k}"/>`;
+  if(ear=='big')return `<path d="M${X(58)} 78Q${X(70)} 8 ${X(44)} 6Q${X(24)} 12 ${X(14)} 52Z" fill="${f}"/><path d="M${X(50)} 66Q${X(58)} 20 ${X(44)} 17Q${X(31)} 22 ${X(24)} 50Z" fill="#f3dcc0"/>`;
+  return `<circle cx="${X(43)}" cy="48" r="19" fill="${dark?k:f}"/><circle cx="${X(43)}" cy="50" r="11" fill="${dark?'#4a3a33':'#f3dcc0'}"/>`};
+ const ey=c.id=='nieves'?'#9fc3b4':c.id=='nebulosa'||c.id=='lince'?'#d9b24a':'#d5c24b',w=dark?'#3b312c':'#fff3df';
+ const eye=x=>`<path d="M${x-13} 86Q${x} 73 ${x+13} 86Q${x} 97 ${x-13} 86Z" fill="${ey}" stroke="${k}" stroke-width="3"/><circle cx="${x}" cy="85" r="4.5" fill="#120c08"/><circle cx="${x+2}" cy="83" r="1.5" fill="#fff"/>`;
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Dibujo: ${c.n}"><defs><clipPath id="${u}"><path d="M8 200Q14 130 62 120H138Q186 130 192 200Z"/></clipPath></defs><rect width="200" height="200" fill="${bg}"/><circle cx="150" cy="50" r="75" fill="#fff" opacity=".16"/><path d="M0 200V150Q40 128 90 148T200 138V200Z" fill="#000" opacity=".12"/>
+ <g clip-path="url(#${u})"><rect width="200" height="200" fill="${f}"/>${body}<path d="M66 118Q100 176 134 118Z" fill="#000" opacity=".2"/></g>${E(1)}${E(199)}
+ ${c.id=='lince'?`<path d="M52 104L46 146L74 128ZM148 104L154 146L126 128Z" fill="${w}" stroke="${k}" stroke-width="2"/>`:''}
+ <path d="M100 38C134 38 154 62 153 92C152 122 128 142 100 142S48 122 47 92C46 62 66 38 100 38Z" fill="${f}"/><path d="M120 41C143 50 154 70 153 92C152 122 128 142 100 142C132 130 142 92 120 41Z" fill="#000" opacity=".09"/>${head}
+ <ellipse cx="86" cy="118" rx="18" ry="14" fill="${w}"/><ellipse cx="114" cy="118" rx="18" ry="14" fill="${w}"/><ellipse cx="100" cy="131" rx="14" ry="9" fill="${w}"/>
+ ${c.id=='guepardo'?`<path d="M88 88Q92 104 78 122M112 88Q108 104 122 122" fill="none" stroke="${k}" stroke-width="4.5" stroke-linecap="round"/>`:''}${eye(77)}${eye(123)}
+ <path d="M90 103H110Q108 113 100 115Q92 113 90 103Z" fill="${dark?'#1a1310':'#b5604f'}"/><path d="M100 115V122M100 122Q92 130 84 125M100 122Q108 130 116 125" fill="none" stroke="#2a1a10" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M76 117L38 110M76 122L38 126M124 117L162 110M124 122L162 126" stroke="#fff" stroke-width="1.4" opacity=".85"/></svg>`}
+
+// Fotos de Wikimedia Commons, en fotos/<id>.jpg. f archivo en Commons, a autor, l licencia, p qué parte se ve al recortar en cuadrado
+const F={
+leopardo:{f:'001 Juvenile leopard in the Serengeti National Park Photo by Giles Laurent.jpg',a:'Giles Laurent',l:'CC BY-SA 4.0',p:'50% 40%'},
+jaguar:{f:'Jaguar (Panthera onca palustris) female Piquiri River 2.JPG',a:'Charles J. Sharp',l:'CC BY-SA 4.0',p:'50% 50%'},
+nieves:{f:'Snow Leopard Looking Back (15659180827).jpg',a:'Eric Kilby',l:'CC BY-SA 2.0',p:'50% 50%'},
+puma:{f:'Cougar Posed (8154260783).jpg',a:'Eric Kilby',l:'CC BY-SA 2.0',p:'45% 50%'},
+guepardo:{f:'037 Cheetah close-up in the Serengeti National Park Photo by Giles Laurent.jpg',a:'Giles Laurent',l:'CC BY-SA 4.0',p:'50% 50%'},
+nebulosa:{f:'Rama head shot.jpg',a:'Susan Shepard',l:'CC BY 2.0',p:'50% 50%'},
+lince:{f:'Female Iberian Lynx (Lynx pardinus) head.jpg',a:'Frank Vassen',l:'CC BY 2.0',p:'50% 50%'},
+caracal:{f:'Caracal caracal caracal 109451869.jpg',a:'Christiaan Viljoen',l:'CC BY 4.0',p:'50% 50%'},
+serval:{f:'Serval (Leptailurus serval), parque nacional de Tarangire, Tanzania, 2024-05-25, DD 54.jpg',a:'Diego Delso',l:'CC BY-SA 4.0',p:'50% 50%'},
+ocelote:{f:'016 Ocelot in Encontro das Águas State Park Photo by Giles Laurent.jpg',a:'Giles Laurent',l:'CC BY-SA 4.0',p:'60% 50%'},
+guina:{f:'Leopardus guigna.jpeg',a:'Mauro Tammone',l:'CC BY 3.0',p:'85% 50%'},
+negra:{f:'Black Panther.JPG',a:'Rute Martins (Leoa\'s Photography)',l:'CC BY-SA 3.0',p:'50% 50%'}};
+const foto=(id,n)=>F[id]?`<img class="foto" data-foto="${id}" src="fotos/${id}.jpg" alt="Foto: ${n}" style="object-position:${F[id].p}">`:face(C.find(c=>c.id==id));
+const cred=id=>{const x=F[id];if(!x)return '';const m=x.l.match(/^CC (\S+) (\S+)$/);
+ return `<p class="cred" id="k-${id}">Foto: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.f.replaceAll(' ','_'))}">${x.a}</a>, ${m?`<a href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/">${x.l}</a>`:x.l}</p>`};
+// Si falta una foto, vuelve el dibujo
+document.addEventListener('error',e=>{const i=e.target.dataset?.foto;if(!i)return;const k=$('k-'+i);if(k)k.hidden=true;e.target.outerHTML=i=='negra'?face(C[0],1):face(C.find(c=>c.id==i))},true);
+
+$('faces').innerHTML=C.map(c=>`<a href="#${c.id}">${foto(c.id,c.n)}${c.n}</a>`).join('')+`<a href="#negra">${foto('negra','Pantera negra')}¿Pantera negra?</a>`;
+$('pn').innerHTML=foto('negra','Pantera negra')+cred('negra');
+
+const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const by=i=>C.find(c=>c.id==i),pics={};
+
+// Comparador
+const S=['a','b','c','d'],D=['leopardo','guepardo','jaguar','puma'],used=[];
+for(const [i,x] of S.entries()){const e=$('c'+x),g=mem.get('c'+x);e.innerHTML=C.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+ const id=[g,D[i],...D].find(q=>by(q)&&!used.includes(q));used.push(id);e.value=id;e.onchange=cmp}
+function cmp(){const P=S.map(x=>by($('c'+x).value));
+ S.forEach((x,i)=>{mem.set('c'+x,P[i].id);$('f'+x).innerHTML=foto(P[i].id,P[i].n);for(const o of $('c'+x).options)o.disabled=P.some((c,n)=>n!=i&&c.id==o.value)});
+ $('cmp').innerHTML=M.map(m=>{const k=m[0],x=max(m),top=Math.max(...P.map(c=>c[k]??-1));
+ return `<div class="m"><b>${m[1]}</b><div>${P.map((c,i)=>`<div class="bar${c[k]===top?' w':''}"><span>${c.n.replace(' (cheetah)','')}</span>${c[k]==null?'<span></span>':`<i style="width:${c[k]/x*100}%;background:var(--${S[i]})"></i>`}<span>${val(c,m)}</span></div>`).join('')}</div></div>`}).join('')}
+cmp();
+
+// Rankings
+const T=['v','k','j','b','t','l'].map(k=>M.find(m=>m[0]==k)),L={v:'Más rápido',k:'Más pesado',j:'Salta más alto',b:'Muerde más fuerte',t:'Cola más larga',l:'Más largo'};
+$('tabs').innerHTML=T.map(m=>`<button id="t-${m[0]}">${L[m[0]]}</button>`).join('');
+function rank(m){for(const n of T)$('t-'+n[0]).setAttribute('aria-pressed',n==m);const o=C.filter(c=>c[m[0]]!=null).sort((a,b)=>b[m[0]]-a[m[0]]),x=max(m),z=C.filter(c=>c[m[0]]==null);
+ $('rank').innerHTML=o.map(c=>`<div class="r"><span>${c.n}</span><i style="width:${c[m[0]]/x*100}%"></i><span>${val(c,m)}</span></div>`).join('');
+ $('na').textContent=(m[0]=='b'?'Compara la fuerza según el tamaño del animal: 100 es el promedio. ':'')+(o.some(c=>c.est.includes(m[0]))?'* Cifra no medida con precisión. ':'')+(z.length?'N/A: '+z.map(c=>c.n).join(', ')+'.':'')}
+for(const m of T)$('t-'+m[0]).onclick=()=>rank(m);rank(T[0]);
+
+// Fichas
+const V=k=>M.find(m=>m[0]==k);
+$('cards').innerHTML=C.map(c=>`<article class="c" id="${c.id}"><div><div class="pic" id="p-${c.id}"></div>${cred(c.id)}<div class="act"><label class="btn"><span>Poner foto</span><input type="file" accept="image/*" id="i-${c.id}" aria-label="Poner foto de ${c.n}"></label><button id="x-${c.id}" hidden>Quitar</button><a href="https://commons.wikimedia.org/wiki/Category:${c.q.replace(' ','_')}">Ver fotos</a></div></div>
+<div><h3>${c.n}</h3><em>${c.q}</em><p class="pow">${c.p}</p><dl>${[['Peso',c.kg],['Largo del cuerpo','Hasta '+val(c,V('l'))],['Cola','Hasta '+val(c,V('t'))],['Altura al hombro',c.h==null?'N/A':'Hasta '+val(c,V('h'))],['Velocidad',val(c,V('v'))],['Aceleración',c.ac],['Salto hacia arriba',val(c,V('j'))],['Mordida (100 = promedio)',val(c,V('b'))],['Cuánto vive',c.yr],['Crías por camada',c.cub],['Trepar / nadar',c.c+' / '+c.s+' de 5'],['Voz',c.voz],['Activo',c.day],['Vida social',c.soc],['Cuántos quedan',c.pop],['Conservación',c.st]].map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}${[['Dónde vive',c.loc],['Qué come',c.eat],['Cómo caza',c.hunt],['Color y manchas',c.coat]].map(d=>`<div class="w"><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></div></article>`).join('');
+function pic(c){const d=pics[c.id];$('p-'+c.id).innerHTML=d?'':foto(c.id,c.n);const k=$('k-'+c.id);if(k)k.hidden=!!d;$('x-'+c.id).hidden=!d;if(d){const im=new Image;im.alt=c.n;im.src=d;$('p-'+c.id).append(im)}$('p-'+c.id).insertAdjacentHTML('beforeend',`<span class="st" aria-hidden="true">${face(c)}</span>`)}
+for(const c of C){const s=mem.get('foto-'+c.id);if(s&&s.startsWith('data:image/'))pics[c.id]=s;pic(c);
+ $('x-'+c.id).onclick=()=>{delete pics[c.id];mem.del('foto-'+c.id);pic(c)};
+ $('i-'+c.id).onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image;
+  im.onload=()=>{const z=Math.min(1,900/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*z;v.height=im.height*z;v.getContext('2d').drawImage(im,0,0,v.width,v.height);pics[c.id]=v.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);$('msg').textContent=mem.set('foto-'+c.id,pics[c.id])?'':'La foto se ve ahora, pero no se pudo guardar en este dispositivo.';pic(c)};
+  im.onerror=()=>{$('msg').textContent='No se pudo abrir esa imagen. Prueba con un JPG o PNG.'};im.src=u;e.target.value=''}}
+}</script></body></html>
