@@ -143,25 +143,32 @@ $('pn').innerHTML=foto('negra','Pantera negra')+cred('negra');
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const by=i=>C.find(c=>c.id==i);
 
+// Cada parte va en su propio try: si una falla en un equipo antiguo, las demás aparecen igual.
+// Ninguna función se llama como un id de la página (cmp, rank): Safari 16 podría confundirlos.
 // Comparador
+try{
 const S=['a','b','c','d'],D=['leopardo','guepardo','jaguar','puma'],used=[];
 for(const [i,x] of S.entries()){const e=$('c'+x),g=mem.get('c'+x);e.innerHTML=C.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
- const id=[g,D[i],...D].find(q=>by(q)&&!used.includes(q));used.push(id);e.value=id;e.onchange=cmp}
-function cmp(){const P=S.map(x=>by($('c'+x).value));
+ const id=[g,D[i],...D].find(q=>by(q)&&!used.includes(q));used.push(id);e.value=id;e.onchange=()=>comparar4()}
+const comparar4=()=>{const P=S.map(x=>by($('c'+x).value));
  S.forEach((x,i)=>{mem.set('c'+x,P[i].id);$('f'+x).innerHTML=foto(P[i].id,P[i].n);for(const o of $('c'+x).options)o.disabled=P.some((c,n)=>n!=i&&c.id==o.value)});
  $('cmp').innerHTML=M.map(m=>{const k=m[0],x=max(m),top=Math.max(...P.map(c=>c[k]??-1));
- return `<div class="m"><b>${m[1]}</b><div>${P.map((c,i)=>`<div class="bar${c[k]===top?' w':''}"><span>${c.n.replace(' (cheetah)','')}</span>${c[k]==null?'<span></span>':`<i style="width:${c[k]/x*100}%;background:var(--${S[i]})"></i>`}<span>${val(c,m)}</span></div>`).join('')}</div></div>`}).join('')}
-cmp();
+ return `<div class="m"><b>${m[1]}</b><div>${P.map((c,i)=>`<div class="bar${c[k]===top?' w':''}"><span>${c.n.replace(' (cheetah)','')}</span>${c[k]==null?'<span></span>':`<i style="width:${c[k]/x*100}%;background:var(--${S[i]})"></i>`}<span>${val(c,m)}</span></div>`).join('')}</div></div>`}).join('')};
+comparar4();
+}catch(e){console.error(e)}
 
 // Rankings
+try{
 const T=['v','k','j','b','t','l'].map(k=>M.find(m=>m[0]==k)),L={v:'Más rápido',k:'Más pesado',j:'Salta más alto',b:'Muerde más fuerte',t:'Cola más larga',l:'Más largo'};
 $('tabs').innerHTML=T.map(m=>`<button id="t-${m[0]}">${L[m[0]]}</button>`).join('');
-function rank(m){for(const n of T)$('t-'+n[0]).setAttribute('aria-pressed',n==m);const o=C.filter(c=>c[m[0]]!=null).sort((a,b)=>b[m[0]]-a[m[0]]),x=max(m),z=C.filter(c=>c[m[0]]==null);
+const campeones=m=>{for(const n of T)$('t-'+n[0]).setAttribute('aria-pressed',n==m);const o=C.filter(c=>c[m[0]]!=null).sort((a,b)=>b[m[0]]-a[m[0]]),x=max(m),z=C.filter(c=>c[m[0]]==null);
  $('rank').innerHTML=o.map(c=>`<div class="r"><span>${c.n}</span><i style="width:${c[m[0]]/x*100}%"></i><span>${val(c,m)}</span></div>`).join('');
- $('na').textContent=(m[0]=='b'?'Compara la fuerza según el tamaño del animal: 100 es el promedio. ':'')+(o.some(c=>c.est.includes(m[0]))?'* Cifra no medida con precisión. ':'')+(z.length?'N/A: '+z.map(c=>c.n).join(', ')+'.':'')}
-for(const m of T)$('t-'+m[0]).onclick=()=>rank(m);rank(T[0]);
+ $('na').textContent=(m[0]=='b'?'Compara la fuerza según el tamaño del animal: 100 es el promedio. ':'')+(o.some(c=>c.est.includes(m[0]))?'* Cifra no medida con precisión. ':'')+(z.length?'N/A: '+z.map(c=>c.n).join(', ')+'.':'')};
+for(const m of T)$('t-'+m[0]).onclick=()=>campeones(m);campeones(T[0]);
+}catch(e){console.error(e)}
 
 // Fichas
+try{
 const V=k=>M.find(m=>m[0]==k);
 $('cards').innerHTML=C.map(c=>`<article class="c" id="${c.id}"><div><div class="pic" id="p-${c.id}"></div>${cred(c.id)}</div>
 <div><h3>${c.n}</h3><em>${c.q}</em><p class="pow">${c.p}</p><dl>${[['Peso',c.kg],['Largo del cuerpo','Hasta '+val(c,V('l'))],['Cola','Hasta '+val(c,V('t'))],['Altura al hombro',c.h==null?'N/A':'Hasta '+val(c,V('h'))],['Velocidad',val(c,V('v'))],['Aceleración',c.ac],['Salto hacia arriba',val(c,V('j'))],['Mordida (100 = promedio)',val(c,V('b'))],['Cuánto vive',c.yr],['Crías por camada',c.cub],['Trepar / nadar',c.c+' / '+c.s+' de 5'],['Voz',c.voz],['Activo',c.day],['Vida social',c.soc],['Cuántos quedan',c.pop],['Conservación',c.st]].map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}${[['Dónde vive',c.loc],['Qué come',c.eat],['Cómo caza',c.hunt],['Color y manchas',c.coat]].map(d=>`<div class="w"><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></div></article>`).join('');
@@ -169,4 +176,5 @@ $('cards').innerHTML=C.map(c=>`<article class="c" id="${c.id}"><div><div class="
 const Z={leopardo:'ÁFRICA Y ASIA',jaguar:'AMÉRICA',nieves:'ASIA',puma:'AMÉRICA',guepardo:'ÁFRICA Y ASIA',nebulosa:'ASIA',lince:'EUROPA',caracal:'ÁFRICA Y ASIA',serval:'ÁFRICA',ocelote:'AMÉRICA',guina:'AMÉRICA DEL SUR'};
 const mundo=c=>`<span class="st" role="img" aria-label="Mapa: vive en ${c.loc}"><img src="mundos/${c.id}.svg" alt="" onerror="this.parentNode.remove()"><svg viewBox="0 0 200 200" aria-hidden="true"><path id="m-${c.id}" d="M22 100a78 78 0 0 1 156 0" fill="none"/><text><textPath href="#m-${c.id}" startOffset="50%">${Z[c.id]}</textPath></text></svg></span>`;
 for(const c of C)$('p-'+c.id).innerHTML=foto(c.id,c.n)+mundo(c);
+}catch(e){console.error(e)}
 }</script></body></html>
